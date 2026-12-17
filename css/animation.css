@@ -1,0 +1,176 @@
+/* =========================================================
+   animation.css — scene entrance & sequences
+   Rule: elements with [data-a] are hidden until scene has .play
+         .skip finishes every animation instantly
+   ========================================================= */
+.scene [data-a] { opacity: 0; }
+.scene.play [data-a] { animation-duration: .95s; animation-timing-function: var(--ease); animation-delay: var(--d, 0ms); animation-fill-mode: both; }
+.scene.play [data-a="up"]    { animation-name: aUp; }
+.scene.play [data-a="fade"]  { animation-name: aFade; animation-duration: 1.1s; }
+.scene.play [data-a="left"]  { animation-name: aLeft; }
+.scene.play [data-a="right"] { animation-name: aRight; }
+.scene.play [data-a="zoom"]  { animation-name: aZoom; animation-duration: 1.3s; }
+.scene.play [data-a="mask"]  { animation-name: aMask; animation-duration: 1.4s; animation-timing-function: cubic-bezier(.7,0,.2,1); }
+
+@keyframes aUp    { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@keyframes aFade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aLeft  { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
+@keyframes aRight { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+@keyframes aZoom  { from { opacity: 0; transform: scale(1.12); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes aMask  { from { opacity: 1; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* skip: jump to end state */
+.scene.skip *, .scene.skip *::before, .scene.skip *::after { animation-delay: 0ms !important; animation-duration: 1ms !important; transition-duration: 0ms !important; }
+
+/* =========================================================
+   OPENING sequence (~11s)
+   0.2  intro line + label
+   1.6  intro out, strip in (cinematic reveal, drifting)
+   7.2  strip fades, hero image + title
+   ========================================================= */
+#s-opening .op-strip, #s-opening .op-hero-img, #s-opening .op-title > *, #s-opening .op-note { opacity: 0; }
+#s-opening.play .op-line { animation: opLine 1.2s var(--ease) .2s both; }
+#s-opening.play .op-intro { animation: aFade .8s ease .1s both, opOut .6s ease 1.7s forwards; }
+#s-opening.play .op-strip { animation: aFade .6s ease 1.7s both, opStripOut 1s ease 7.0s forwards; }
+#s-opening.play .op-track { animation: opDrift 7.4s cubic-bezier(.3,0,.3,1) 1.6s both; }
+#s-opening.play .op-card { animation: opReveal 1.1s cubic-bezier(.7,0,.2,1) both; }
+#s-opening.play .op-card:nth-child(1) { animation-delay: 1.8s; }
+#s-opening.play .op-card:nth-child(2) { animation-delay: 2.0s; }
+#s-opening.play .op-card:nth-child(3) { animation-delay: 2.2s; }
+#s-opening.play .op-card:nth-child(4) { animation-delay: 2.4s; }
+#s-opening.play .op-card:nth-child(5) { animation-delay: 2.6s; }
+#s-opening.play .op-card:nth-child(6) { animation-delay: 2.8s; }
+#s-opening.play .op-card:nth-child(7) { animation-delay: 3.0s; }
+#s-opening.play .op-card:nth-child(8) { animation-delay: 3.2s; }
+#s-opening.play .op-card img { animation: opKen 6s ease-out 1.8s both; }
+#s-opening.play .op-card figcaption { animation: aFade .8s ease 3.6s both; }
+#s-opening.play .op-hero-img { animation: opHero 2.4s var(--ease) 7.3s both; }
+#s-opening.play .op-brand { animation: aUp 1s var(--ease) 8.1s both; }
+#s-opening.play .op-copy { animation: opCopy 1.4s var(--ease) 8.4s both; }
+#s-opening.play .op-sub { animation: aUp 1s var(--ease) 9.4s both; }
+#s-opening.play .op-team { animation: aFade 1s ease 10.1s both; }
+#s-opening.play .op-note { animation: aFade 1s ease 10.4s both; }
+@keyframes opLine { from { width: 0; } to { width: 320px; } }
+@keyframes opOut { to { opacity: 0; transform: translate(-50%,-50%) scale(.96); } }
+@keyframes opStripOut { to { opacity: 0; filter: blur(8px); } }
+@keyframes opDrift { from { transform: translateX(80px); } to { transform: translateX(-1900px); } }
+@keyframes opReveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes opKen { from { transform: translate(-50%,-50%) scale(1.25); } to { transform: translate(-50%,-50%) scale(1.0); } }
+@keyframes opHero { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes opCopy { from { opacity: 0; transform: translateY(30px); letter-spacing: .04em; filter: blur(6px); } to { opacity: 1; transform: none; letter-spacing: -.02em; filter: none; } }
+
+/* =========================================================
+   STORY 01 — worry: columns drift, question marks
+   ========================================================= */
+#s-worry .worry-col { animation: none; }
+#s-worry.play .worry-col.c1 { animation: colUp 26s linear infinite; }
+#s-worry.play .worry-col.c2 { animation: colDown 30s linear infinite; }
+#s-worry.play .worry-col.c3 { animation: colUp 24s linear infinite; }
+#s-worry.play .worry-col.c4 { animation: colDown 28s linear infinite; }
+@keyframes colUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes colDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+#s-worry.play .worry-qmarks span { animation: qm 3s ease var(--d) both; }
+@keyframes qm { 0% { opacity: 0; transform: translateY(20px) scale(.8); } 40% { opacity: .55; transform: none; } 100% { opacity: 0; transform: translateY(-30px); } }
+#s-worry.skip .worry-col { animation-duration: 26s !important; }
+#s-worry.play .worry-pick img { animation: pickGlow 1.6s ease 2.4s both; }
+@keyframes pickGlow { from { box-shadow: 0 0 0 0 rgba(178,141,104,.9); } to { box-shadow: 0 0 0 18px rgba(178,141,104,0); } }
+
+/* =========================================================
+   STORY 02 — pick: badge pop, screen shared-element feel
+   ========================================================= */
+#s-pick.play .pick-badge { animation: aLeft .8s var(--ease) 1.1s both; }
+#s-pick.play .pick-product img { animation: slowZoom 9s ease-out .3s both; }
+@keyframes slowZoom { from { transform: scale(1.08); } to { transform: none; } }
+
+/* =========================================================
+   STORY 03 — recommendation flow line
+   ========================================================= */
+#s-suggest.play .sg-flow span { animation: flowLine 1s var(--ease) .9s both; }
+@keyframes flowLine { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+#s-suggest.play .rec-card.r1 { animation-name: aUp, ring; animation-duration: .95s, 1.4s; animation-delay: 1.1s, 2.2s; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgba(178,141,104,.7); } to { box-shadow: 0 0 0 22px rgba(178,141,104,0), 0 30px 70px -40px rgba(0,0,0,.45); } }
+
+/* =========================================================
+   STORY 04 — complete: items fly to centre, result reveal
+   ========================================================= */
+#s-complete .cp-item, #s-complete .cp-result, #s-complete .cp-quote, #s-complete .cp-compare { opacity: 0; }
+#s-complete.play .cp-item { animation: cpIn .9s var(--ease) both; }
+#s-complete.play .cp-item.i1 { animation-delay: .3s; }
+#s-complete.play .cp-item.i2 { animation-delay: .5s; }
+#s-complete.play .cp-item.i3 { animation-delay: .7s; }
+@keyframes cpIn { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+#s-complete.play .cp-items { animation: cpPull 1s cubic-bezier(.7,0,.2,1) 1.6s both; }
+@keyframes cpPull { from { transform: none; } 60% { transform: translateX(120px); } to { transform: none; } }
+#s-complete.play .cp-result { animation: cpReveal 1.6s cubic-bezier(.7,0,.2,1) 2.1s both; }
+@keyframes cpReveal { from { opacity: 1; clip-path: inset(50% 50% 50% 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+#s-complete.play .cp-result img { animation: cpZoom 4s ease-out 2.1s both; }
+@keyframes cpZoom { from { transform: translate(-50%,-50%) scale(1.35); } to { transform: translate(-50%,-50%) scale(1); } }
+#s-complete.play .cp-scan { animation: scan 1.4s ease-in-out 2.4s both; }
+@keyframes scan { from { top: -40%; opacity: 1; } to { top: 110%; opacity: 0; } }
+#s-complete.play .cp-quote { animation: aUp 1s var(--ease) 3.6s both; }
+#s-complete.play .cp-compare { animation: aUp 1s var(--ease) 4.4s both; }
+
+/* =========================================================
+   STORY 05 — both: 1 → 3 items
+   ========================================================= */
+#s-both .fly { opacity: 0; }
+#s-both.play .fly.f1 { animation: flyIn .9s cubic-bezier(.2,.9,.2,1.2) 2.1s both; }
+#s-both.play .fly.f2 { animation: flyIn .9s cubic-bezier(.2,.9,.2,1.2) 2.4s both; }
+@keyframes flyIn { from { opacity: 0; transform: translate(260px,-120px) scale(.6) rotate(8deg); } to { opacity: 1; transform: none; } }
+#s-both.play .basket-row.after { animation-name: aFade, glowRow; animation-duration: 1.1s, 1.6s; animation-delay: 1.7s, 2.8s; }
+@keyframes glowRow { from { box-shadow: 0 0 0 0 rgba(216,191,163,.6); } to { box-shadow: 0 0 0 20px rgba(216,191,163,0); } }
+
+/* =========================================================
+   PART COVER
+   ========================================================= */
+.part-cover.play .pc-img img { animation: slowZoom 10s ease-out both; }
+
+/* =========================================================
+   OVERVIEW — hotspot pulse sequence on enter
+   ========================================================= */
+#s-overview.play .ov-hot { animation: hotPulse 1.2s ease both; }
+#s-overview.play .ov-hot[data-grid="1"] { animation-delay: .6s; }
+#s-overview.play .ov-hot[data-grid="2"] { animation-delay: 1.0s; }
+#s-overview.play .ov-hot[data-grid="3"] { animation-delay: 1.4s; }
+#s-overview.play .ov-hot[data-grid="4"] { animation-delay: 1.8s; }
+@keyframes hotPulse { 0% { border-color: transparent; } 40% { border-color: var(--gold); background: rgba(178,141,104,.12); } 100% { border-color: transparent; background: transparent; } }
+.ov-zoom { transition: left .6s var(--ease), top .6s var(--ease), width .6s var(--ease), height .6s var(--ease), opacity .3s; }
+
+/* =========================================================
+   VALUE / ENDING
+   ========================================================= */
+.scene.play .val img { animation: valImg 1.6s var(--ease) both; animation-delay: inherit; }
+@keyframes valImg { from { transform: scale(1.9); } to { transform: scale(1.6); } }
+
+#s-ending .end-wall { opacity: 0; }
+#s-ending.play .end-wall { animation: endWall 1.6s ease .1s both; }
+@keyframes endWall { from { opacity: 0; } to { opacity: .55; } }
+#s-ending.play .end-row.r1 { animation: rowL 60s linear infinite; }
+#s-ending.play .end-row.r2 { animation: rowR 60s linear infinite; }
+@keyframes rowL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes rowR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+#s-ending.skip .end-row { animation-duration: 60s !important; }
+#s-ending.play .end-copy em { animation: goldIn 1.4s ease 2s both; }
+@keyframes goldIn { from { color: #fff; } to { color: var(--gold-soft); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.play * { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
+
+/* 2026-12-15 — STORY 03·04 AI 활용 강조 */
+#s-suggest.play .ai-orb { animation: aiPop .8s cubic-bezier(.2,1.4,.4,1) .7s both; }
+@keyframes aiPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+#s-suggest.play .ai-orb i { animation: aiPulse 2s ease-out 1.4s infinite; }
+@keyframes aiPulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.55); opacity: 0; } }
+#s-suggest.play .ai-arrow { animation: flowLine .7s var(--ease) 1s both; }
+#s-suggest.play .ai-arrow span { animation: aiFlow 1.6s ease-in-out 1.6s infinite; }
+@keyframes aiFlow { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 13px); opacity: 0; } }
+#s-complete .cp-link, #s-complete .cp-ai-badge { opacity: 0; }
+#s-complete.play .cp-link { animation: cpIn .9s var(--ease) 1.4s both; }
+#s-complete.play .cp-ai-badge { animation: aUp .8s var(--ease) 3.3s both; }
+.scene.skip .ai-orb i, .scene.skip .ai-arrow span { animation: none !important; }
+#s-suggest.play .ai-arrow { animation-name: aiDraw; }
+@keyframes aiDraw { from { clip-path: inset(-12px 100% -12px 0); } to { clip-path: inset(-12px -24px -12px 0); } }
+.scene.skip .vs-next i { animation: none !important; }
+.scene.skip .vs-frame.ended .vs-endcue { transition-duration: .9s !important; transition-delay: .15s !important; }
+.scene.skip .vs-frame.ended .vs-next { transition-duration: 1s !important; transition-delay: .45s !important; }
